@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cavity Simulator - Introduction</title>
+    <meta name="description" content="Interactive web simulator for designing standing-wave laser cavities: stability, Gaussian eigenmode, beam caustic and round-trip ABCD matrices.">
+    <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/visuphy/visuphy.github.io/refs/heads/main/favicon.png">
+
+    <!-- Fonts used by the shared VisuPhy header and footer -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap">
+
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css" />
+
+    <!-- Intro Page Styles -->
+    <link rel="stylesheet" href="intro_style.css">
+
+    <!-- Shared Header & Footer Styles -->
+    <link rel="stylesheet" href="/header.css">
+    <link rel="stylesheet" href="/footer.css">
+</head>
+<body>
+
+    <!-- Dynamic Header Include -->
+    <div id="header-placeholder"></div>
+
+    <!-- Main Introduction Content -->
+    <main class="intro-container">
+
+        <h1>Welcome to the Cavity Simulator</h1>
+
+        <!-- Simulator Preview with Play Button -->
+        <div class="simulator-preview">
+            <img src="Screenshot.webp" alt="Screenshot of the Cavity Simulator cavity canvas">
+            <a href="cavitysimulator.html" class="play-link" title="Launch Simulator">
+                <div class="play-button">
+                    <i class="fas fa-play"></i>
+                </div>
+            </a>
+        </div>
+
+        <!-- Information Section -->
+        <section class="info-section">
+            <p>
+                <span class="author-info">
+                    Original Author: <a href="https://github.com/Hussein-Tofaili" target="_blank">Hussein-Tofaili</a>
+                </span>
+                <span class="info-separator">|</span>
+                <span class="source-info">
+                    Source Code: <a href="https://github.com/visuphy/CavitySimulator" target="_blank">
+                        <i class="fab fa-github"></i> GitHub Repository
+                    </a>
+                </span>
+            </p>
+        </section>
+
+        <!-- Description Section -->
+        <section class="description">
+            <h2>About This Simulator</h2>
+            <p>
+                The Cavity Simulator is an interactive tool for designing standing-wave laser resonators. Build a cavity from mirrors, lenses, plates, crystals and custom ABCD elements, and watch its stability, round-trip matrices and fundamental Gaussian mode update instantly as you edit.
+            </p>
+            <p>
+                Drag elements directly on the cavity canvas, fine-tune every position and parameter in the setup table, and explore how the design behaves with live 1D stability scans and 2D stability maps. Tangential and sagittal planes are solved separately, so the astigmatism introduced by tilted mirrors and Brewster-angled media is always visible.
+            </p>
+        </section>
+
+        <h2>Core Principles</h2>
+        <section class="description">
+            <p>
+                <b>ABCD matrix formalism:</b> Every optical element and every free-space gap is represented by a 2×2 ray-transfer matrix. The simulator unfolds the standing-wave cavity into a sequential path: the beam travels from the first end mirror to the last and back again, passing every fold mirror twice. Multiplying the matrices along this path gives the round-trip matrix of the cavity.
+            </p>
+            <p>
+                <b>Stability:</b> A cavity confines a Gaussian beam only when the stability parameter P = (A + D) / 2 of its round-trip matrix satisfies |P| &lt; 1. This condition is evaluated independently for the tangential and sagittal planes.
+            </p>
+            <p>
+                <b>Eigenmode:</b> For a stable cavity, the fundamental TEM₀₀ mode is the self-consistent complex beam parameter q that reproduces itself after one round trip, q = (Aq + B) / (Cq + D). Propagating this q through the cavity gives the beam radius w(z) along the entire path, including the size and position of every waist.
+            </p>
+        </section>
+
+        <h2>Key Features Overview</h2>
+        <section class="description">
+            <ul>
+                <li><strong>Drag-and-Drop Cavity Builder:</strong> Spherical and flat mirrors, thin lenses, plane-parallel, tilted and Brewster plates and crystals, and user-defined ABCD matrices.</li>
+                <li><strong>Multi-Mirror Cavities:</strong> Any number of fold mirrors between the two end mirrors.</li>
+                <li><strong>Live Beam Caustic:</strong> Tangential and sagittal beam radii along the cavity, with waist size and position.</li>
+                <li><strong>Stability Analysis:</strong> 1D stability scans and 2D stability maps over any position, distance or element property.</li>
+                <li><strong>Matrix Inspection:</strong> Round-trip, per-element and per-distance ABCD matrices, optical path length and repetition rate.</li>
+                <li><strong>Save, Load &amp; Export:</strong> Save cavities as JSON files, export plot data as CSV, and undo or redo any change.</li>
+            </ul>
+            <p>
+                The Cavity Simulator runs entirely in your browser, with no installation required. We welcome your feedback! If you encounter any issues or have suggestions for improvement, please report them on our <a href="https://github.com/visuphy/CavitySimulator/issues" target="_blank" rel="noopener noreferrer">GitHub Issues page</a>.
+            </p>
+            <p>
+                Click the play button above to launch the simulator!
+            </p>
+        </section>
+
+        <!-- Comments Section -->
+        <section class="comments-section">
+            <h2>Comments &amp; Discussion</h2>
+            <p>Discussions for <strong>Cavity Simulator</strong> can be found on its GitHub repository, or you can leave comments here.</p>
+            <!-- Giscus: replace data-repo-id and data-category-id with the values generated at https://giscus.app for visuphy/CavitySimulator -->
+            <script src="https://giscus.app/client.js"
+                data-repo="visuphy/CavitySimulator"
+                data-repo-id="REPLACE_WITH_REPO_ID"
+                data-category="Comments"
+                data-category-id="REPLACE_WITH_CATEGORY_ID"
+                data-mapping="pathname"
+                data-strict="0"
+                data-reactions-enabled="1"
+                data-emit-metadata="0"
+                data-input-position="bottom"
+                data-theme="light"
+                data-lang="en"
+                data-loading="lazy"
+                crossorigin="anonymous"
+                async>
+            </script>
+            <noscript>Please enable JavaScript to view the comments powered by Giscus.</noscript>
+        </section>
+
+    </main>
+
+    <!-- Dynamic Footer Include -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Script to include Header/Footer -->
+    <script src="/layout.js" defer></script>
+</body>
+</html>
